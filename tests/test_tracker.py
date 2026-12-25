@@ -178,6 +178,15 @@ class TrackerTest(unittest.TestCase):
         self.assertEqual(out["progress"]["High"], {"not contacted": 3, "waiting": 2, "talking": 1, "finished": 1})
         self.assertEqual(len(self.run_ok("plan", "--limit", "2")["contact next"]), 2)
 
+    def test_connection_requests_come_back(self):
+        self.add("People", Name="Waiting", Priority="High", Approach="LinkedIn request", Status="Invited",
+                 Last_contact=days(-2), Next_step="Check if they accepted", Next_step_date=days(5))
+        self.add("People", Name="No answer", Priority="High", Status="Invited", Last_contact=days(-9))
+        self.add("Headhunters", Firm="Search Co", Status="Invited", Last_contact=days(-8), Next_step_date=days(-1))
+        out = self.run_ok("plan")
+        self.assertEqual([r.get("Name") or r["Firm"] for r in out["chase"]], ["No answer", "Search Co"])
+        self.assertEqual([r["Name"] for r in self.run_ok("due")["no reply yet"]], ["No answer"])
+
     def test_older_people_tab_gets_priority(self):
         self.add("People", Name="Sam", How_well="Met")
         self.edit(lambda book: book["People"].delete_cols(5))

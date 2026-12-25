@@ -87,7 +87,7 @@ Setup makes one plan for the whole search. You work down it, and it grows as you
 1. **Go through your network.** It looks through your LinkedIn and email contacts and ranks who can help: high, medium or low.
 2. **Have conversations.** It writes each message and prepares you for each call.
 3. **Follow through.** It looks for replies and reminds you who to chase.
-4. **Reach new people.** It finds recruiters, investors for leadership roles, and others who matter for your kind of job, with a reason to write to each one.
+4. **Reach new people.** It first researches how your kind of role gets filled and who matters. Then it finds recruiters, investors for leadership roles, and others who matter for your kind of job, with a reason to write to each one and the best way to do it. If you are not connected on LinkedIn, it writes the note for the connection request, and reminds you to follow up when they accept. You do not have to ask for any of this.
 
 For every good job, it also looks for someone who can introduce you. Ask "Who should I contact next?" at any time. To change a priority, edit it in the tracker or just say so.
 

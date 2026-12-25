@@ -47,8 +47,8 @@ JOB_COLUMNS = [
     ("Next step", 30), ("Next step date", 14), ("Apply by", 12), ("Live check", 22),
     ("Cover letter", 30), ("Last update", 12), ("Notes", 40),
 ]
-OUTREACH = ["To ask", "Asked", "Followed up", "Replied", "Introduced", "Said no", "Parked"]
-FIRM_STATUS = ["To contact", "Contacted", "Followed up", "In conversation", "On file", "Parked"]
+OUTREACH = ["To ask", "Invited", "Asked", "Followed up", "Replied", "Introduced", "Said no", "Parked"]
+FIRM_STATUS = ["To contact", "Invited", "Contacted", "Followed up", "In conversation", "On file", "Parked"]
 
 TABS = {
     "Jobs": {
@@ -68,7 +68,7 @@ TABS = {
     "People": {
         "columns": [
             ("ID", 6), ("Name", 24), ("Company", 22), ("Role", 28), ("Priority", 10), ("How I know them", 28),
-            ("How well", 16), ("Can introduce me to", 32), ("LinkedIn", 36), ("Status", 14),
+            ("How well", 16), ("Can introduce me to", 32), ("LinkedIn", 36), ("Approach", 32), ("Status", 14),
             ("Last contact", 12), ("Next step", 30), ("Next step date", 14), ("Notes", 40),
         ],
         "status": OUTREACH,
@@ -77,7 +77,7 @@ TABS = {
     "Headhunters": {
         "columns": [
             ("ID", 6), ("Firm", 24), ("Person", 24), ("Priority", 10), ("Focus", 28), ("Region", 18), ("Link", 36),
-            ("Has my CV", 11), ("Status", 15), ("Last contact", 12), ("Next step", 30),
+            ("Has my CV", 11), ("Approach", 32), ("Status", 15), ("Last contact", 12), ("Next step", 30),
             ("Next step date", 14), ("Notes", 40),
         ],
         "status": FIRM_STATUS,
@@ -86,7 +86,7 @@ TABS = {
     "Investors": {
         "columns": [
             ("ID", 6), ("Firm", 24), ("Priority", 10), ("Type", 12), ("Companies they own that fit", 40), ("Person", 24),
-            ("Role", 26), ("Who can introduce me", 28), ("Link", 36), ("Status", 15),
+            ("Role", 26), ("Who can introduce me", 28), ("Link", 36), ("Approach", 32), ("Status", 15),
             ("Last contact", 12), ("Next step", 30), ("Next step date", 14), ("Notes", 40),
         ],
         "status": FIRM_STATUS,
@@ -371,7 +371,7 @@ def style_sheet(xl, sheet, tab):
         letter = get_column_letter(headers["Status"])
         colours = {
             "Interviewing": "DDEBFF", "Offer": "D5F2DC", "Introduced": "D5F2DC", "Replied": "DDEBFF",
-            "In conversation": "DDEBFF", "Applied": "FFF4D6", "Asked": "FFF4D6", "Contacted": "FFF4D6",
+            "In conversation": "DDEBFF", "Applied": "FFF4D6", "Asked": "FFF4D6", "Contacted": "FFF4D6", "Invited": "FFF4D6",
         }
         for status, colour in colours.items():
             if status in spec["status"]:
@@ -619,7 +619,7 @@ def cmd_due(args):
             if tab == "Jobs" and status == "New" and closes and today <= closes <= today + timedelta(days=7):
                 out["deadlines"].append(dict(tab=tab, **tidy(row)))
             last = to_date(row.get("Last contact"))
-            if tab != "Jobs" and status in ("Asked", "Contacted") and not step and last and (today - last).days >= 7:
+            if tab != "Jobs" and status in ("Invited", "Asked", "Contacted") and not step and last and (today - last).days >= 7:
                 out["no reply yet"].append(dict(tab=tab, days=(today - last).days, **tidy(row)))
     out["due"].sort(key=lambda row: -row["days_late"])
     return out
@@ -665,7 +665,7 @@ def cmd_stale(args):
     tracker, today, out = Tracker(args.tracker), date.today(), []
     for tab in ("Jobs", "People", "Headhunters", "Investors"):
         active = {"Applied", "Interviewing", "Offer"} if tab == "Jobs" else {
-            "Asked", "Contacted", "Followed up", "Replied", "In conversation"}
+            "Invited", "Asked", "Contacted", "Followed up", "Replied", "In conversation"}
         for _, row in tracker.rows(tab):
             moved = to_date(row.get("Last update")) or to_date(row.get("Last contact")) or to_date(row.get("Date found"))
             step = to_date(row.get("Next step date"))

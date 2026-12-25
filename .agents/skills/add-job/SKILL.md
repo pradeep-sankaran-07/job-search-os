@@ -13,4 +13,4 @@ If you have not read `AGENTS.md` (in the top folder) in this chat, read it now: 
 3. Compare it with the profile. If it breaks a dealbreaker or the place does not work, say so and ask whether to add it anyway.
 4. Run `python3 scripts/tracker.py who "<company>"`.
 5. Add it to Jobs as in `search-jobs`, step 7. If it is already there, tell them its status.
-6. If it is a `Strong` fit, write the letter. Then give your honest view in three lines: fit, main doubt, best way in.
+6. If it is a `Strong` fit, write the letter. If they know nobody there, run `find-new-contacts` for this company. Then give your honest view in three lines: fit, main doubt, best way in.

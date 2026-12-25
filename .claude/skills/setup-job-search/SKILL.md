@@ -8,7 +8,7 @@ description: >-
 
 If you have not read `AGENTS.md` (in the top folder) in this chat, read it now: its rules apply here.
 
-Goal: in about 20 minutes they have a profile, a tracker, a first list of companies, a networking plan, and three routines on a schedule. If part of it exists, continue from there.
+Goal: with about 20 minutes of their time they have a profile, a tracker, a first list of companies, a networking plan, and three routines on a schedule. If part of it exists, continue from there.
 
 ## 1. Say what will happen
 
@@ -46,10 +46,11 @@ Give two to four concrete improvements. If they agree, save a new version next t
 
 ## 6. Companies and people
 
-1. Run `find-target-companies`.
-2. Run `plan-outreach` to build the networking plan. It goes through their network, adds headhunters, investors and new people who could help, and ranks everyone. If LinkedIn is `off`, start by asking: "Who are ten people who have worked with you and would answer within a week?"
+1. Run `map-market`. It finds out how these jobs are filled and who matters. Everything after this builds on it. Do not ask whether to do it.
+2. Run `find-target-companies`.
+3. Run `plan-outreach` to build the networking plan. It goes through their network, adds headhunters, investors and new people who could help, and ranks everyone. If LinkedIn is `off`, start by asking: "Who are ten people who have worked with you and would answer within a week?"
 
-If time is short, do the companies and the High names now. The routines finish the scan over the next days.
+Tell them the research takes a while, that they can leave it running, and that they do not need to do anything. If time is short, do the market map, the tier 1 companies and the High names now. The routines finish the scan over the next days.
 
 ## 7. Schedule the three routines
 

@@ -1,7 +1,7 @@
 ---
 name: write-message
 description: >-
-  Write a short message to a person: asking for an introduction, a note to a recruiter, investor or hiring manager, a cold email or LinkedIn message, a follow-up, a thank-you or a polite no. Use for any message the person will send themselves. Not for cover letters (use write-cover-letter).
+  Write a short message to a person: asking for an introduction, a note to a recruiter, investor or hiring manager, a cold email, a LinkedIn message or connection request, a follow-up, a thank-you or a polite no. Use for any message the person will send themselves. Not for cover letters (use write-cover-letter).
 ---
 
 # Write a message
@@ -14,7 +14,7 @@ Read the profile, the person's row in the tracker, and the company page if there
 
 - One message, one question. Make it easy to answer in a minute.
 - Say something true about the two of them, or about the other person's work, in the first line. No "I hope this finds you well".
-- Short: 40 to 90 words by email, under 300 characters for a LinkedIn invitation.
+- Short: 40 to 90 words by email, under 200 characters for a note with a LinkedIn connection request.
 - Sound like the texts in the profile. No sales language, no long dashes.
 - Never include private things: pay, conflicts, or details another company shared in confidence.
 
@@ -36,6 +36,18 @@ Start with the one real reason for writing to this person: something they did, s
 
 > Hi Priya, I read that Northwind is opening two more warehouses next year. I ran three at Contoso and cut late deliveries by half. Are you planning to add someone to lead operations, or is that covered?
 
+## LinkedIn connection request
+
+For someone they are not connected to. The person clicks Connect and sends it. You write the note.
+
+- Under 200 characters: the reason for writing to this person, who they are, and no request yet.
+- LinkedIn gives free accounts only a few notes a month, about five. Keep them for High contacts. For the others, send the request without a note and write as soon as they accept.
+- Give the profile link and say where to click: **Connect**, then **Add a note**. On some profiles Connect is under **More**.
+
+> Hi Priya, I read about your two new warehouses. I ran three at Contoso and follow how others grow theirs. Would be good to connect. Alex
+
+When they accept, thank them in a few words and send the real message from the part above. Do not paste the same text again.
+
 ## Following up
 
 Once, after 7 to 10 days. Two sentences, with something new if possible. After that, stop and set the status to Parked. Silence is an answer.
@@ -48,4 +60,4 @@ Once, after 7 to 10 days. Two sentences, with something new if possible. After t
 
 ## Then
 
-Say who it goes to and through which channel. Set Next step to "Send the message" with today's date, and ask them to tell you when it is sent. Only then change Status and Last contact, and set Next step to "Follow up" 8 days later.
+Say who it goes to and through which channel. Set Next step to "Send the message" with today's date, and ask them to tell you when it is sent. Only then change Status and Last contact, and set Next step to "Follow up" 8 days later. For a connection request, set the status to `Invited` and Next step to "Check if they accepted" 7 days later.

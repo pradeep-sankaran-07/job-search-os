@@ -12,7 +12,7 @@ It works for any role and any country, in **Claude Cowork**, **Claude Code**, **
 2. [Download this folder](https://github.com/pradeep-sankaran-07/job-search-os/archive/refs/heads/main.zip), unzip it and move it to Documents.
 3. Open the folder in the app and say: **"Read AGENTS.md in this folder, then set up my job search."**
 
-Setup takes about 20 minutes. [HOW_TO_USE.md](HOW_TO_USE.md) has the details for each app.
+Setup takes about 20 minutes of your time. The research then runs for a while on its own. [HOW_TO_USE.md](HOW_TO_USE.md) has the details for each app.
 
 ## What it does
 
@@ -20,7 +20,7 @@ Setup takes about 20 minutes. [HOW_TO_USE.md](HOW_TO_USE.md) has the details for
 |---|---|
 | **Find** | Searches your target companies, LinkedIn and your local job sites. Checks each job is still open before adding it. |
 | **Apply** | Adapts your CV and writes cover letters that sound like you. |
-| **Use your network** | Goes through your LinkedIn and email contacts and makes one plan, ranked high, medium and low. Adds recruiters, investors (for leadership roles) and other people worth writing to. Drafts each message and reminds you who to chase. |
+| **Use your network** | Goes through your LinkedIn and email contacts and makes one plan, ranked high, medium and low. Researches how your kind of role gets filled and who matters, then finds recruiters, investors (for leadership roles) and other people worth writing to. Drafts each message and reminds you who to chase. |
 | **Follow through** | Prepares you for calls, records what was said, and tells you what is stuck. |
 
 Three routines run on a schedule: new jobs, replies and reminders each weekday morning, the next people in your networking plan on Monday, and an honest review on Friday.
@@ -39,7 +39,7 @@ Everything about you is in `my-search/` on your own computer. That folder is ign
 ## For people who want to change it
 
 - `AGENTS.md` is the one rulebook. `CLAUDE.md` only points to it.
-- `.agents/skills/` holds the 18 skills. After changing one, run `python3 scripts/sync_skills.py` to update the copy Claude reads.
+- `.agents/skills/` holds the 20 skills. After changing one, run `python3 scripts/sync_skills.py` to update the copy Claude reads.
 - `routines/` holds what runs on a schedule, and `scripts/` the tracker and job feed tools (Python 3.9 or newer, `openpyxl`).
 - Test with `python3 -m unittest discover tests`.
 

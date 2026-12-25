@@ -14,7 +14,7 @@ If you have not read `AGENTS.md` (in the top folder) in this chat, read it now: 
    - **Moved**: conversations, introductions, applications, replies.
    - **Stuck**: what has been quiet, for how long, and whose turn it is. For each, choose one: follow up once, find another way in, or let it go.
    - **Networking plan**: High names left, waiting and talking, and whether the scan is finished. Move people up or down where needed.
-   - **What works**: where the real conversations came from: introductions, headhunters, investors, applications or job sites. Count conversations, not applications.
+   - **What works**: where the real conversations came from: introductions, headhunters, investors, applications or job sites. Count conversations, not applications. If one kind of person never answers, run `map-market` again for a better way.
    - **Change one thing** next week, with the reason. If applications bring no conversations after about 20, move time to introductions and look at the CV, the level or the places.
    - **Next week**: at most three priorities, and calls to prepare.
 4. Ask which stuck items to close. Do not close them yourself.

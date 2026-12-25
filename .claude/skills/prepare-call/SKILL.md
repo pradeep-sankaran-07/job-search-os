@@ -8,7 +8,7 @@ description: >-
 
 If you have not read `AGENTS.md` (in the top folder) in this chat, read it now: its rules apply here.
 
-1. Read the company page. If there is none, run `research-company` first. Look up the people they will meet.
+1. Read the company page. If there is none, run `research-company` first. Research the people they will meet with `run-research`: their role, background and what they have said in public.
 2. Work out what this conversation is: a first chat, a recruiter screen, a hiring manager, a panel, a case, or an offer. Say what a good result is.
 3. Write one page and add it to the company page:
    - **Goal**: the one thing to leave with.
