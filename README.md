@@ -10,9 +10,9 @@ It works for any role and any country, in **Claude Cowork**, **Claude Code**, **
 
 1. Get the desktop app: [Claude](https://claude.ai/download) (Pro or higher) or [ChatGPT](https://chatgpt.com/download) (Plus or higher).
 2. [Download this folder](https://github.com/pradeep-sankaran-07/job-search-os/archive/refs/heads/main.zip), unzip it and move it to Documents.
-3. Open the folder in the app and say: **"Read AGENTS.md in this folder, then set up my job search."**
+3. Open the folder in the app and say: **"Read AGENTS.md in this folder, then set up my job search."** Open the same folder every time you talk about your job search: everything it remembers is saved there.
 
-Setup takes about 20 minutes of your time. The research then runs for a while on its own. [HOW_TO_USE.md](HOW_TO_USE.md) has the details for each app.
+Setup takes about 20 minutes of your time. It connects Chrome, LinkedIn and your email, because without them it misses jobs, people and replies. The research then runs for a while on its own. [HOW_TO_USE.md](HOW_TO_USE.md) has the details for each app.
 
 ## What it does
 
@@ -29,8 +29,8 @@ Three routines run on a schedule: new jobs, replies and reminders each weekday m
 
 - Apply, send messages or connect with people for you.
 - Invent experience, numbers or contacts.
-- Read your email unless you connect it. It is told to read only, never to send.
-- Use LinkedIn unless you say yes. LinkedIn does not allow automated tools and could restrict your account, so there is a safer option: your own downloaded contact list.
+- Send, delete or change email. It is told to read only.
+- Click Connect, Message or Easy Apply on LinkedIn. It reads slowly and stops at any warning. LinkedIn does not allow automated tools and could restrict your account. Setup tells you this before you connect it.
 
 ## Your information
 

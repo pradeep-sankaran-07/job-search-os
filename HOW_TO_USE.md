@@ -17,6 +17,8 @@ Buttons can move when the apps are updated. If something looks different, ask th
 
 Then say: **"Read AGENTS.md in this folder, then set up my job search."**
 
+**Have this folder open every time you talk about your job search**, not only the first time. Everything it remembers is saved in the folder: your profile, tracker, people and notes. A chat without the folder knows nothing about your search and cannot save what you tell it. Start new chats whenever you like, as long as the folder is open.
+
 You can switch between apps. They all use the same files. Just do not let two of them work at the same moment.
 
 ## 2. Schedule the routines
@@ -39,27 +41,28 @@ Run each one once by hand first and allow the websites it asks for. Otherwise a 
 
 Your computer must be on, awake and with the app open. If you would rather not schedule anything, say "run my weekday morning" when it suits you.
 
-## 3. Connect your email and Chrome (optional)
+## 3. Connect Chrome, LinkedIn and email
+
+Setup does this with you and tests each one. All three are needed. Without them it misses jobs on sites that need a sign-in, people you know, and replies.
+
+**Chrome** is for LinkedIn and job sites.
+
+- **Claude**: install **Claude in Chrome** from the Chrome Web Store and sign in. Then turn it on in the desktop app under **Settings**, **Connectors**.
+- **ChatGPT and Codex**: **Settings**, **Computer Use**, then **Install** next to Chrome. If Chrome is not in the list, open **More browsers**.
+- Sign in to LinkedIn and your local job sites in Chrome, such as FINN in Norway.
 
 **Email** shows who you really know and who has answered, so it can remind you who to chase. The instructions in this folder tell it to read only, never to send. Use your private email, not one from an employer.
 
 - **Claude**: **Settings**, **Connectors**, then Gmail, or Microsoft 365 for Outlook. If it is not there, add it on claude.ai.
 - **ChatGPT and Codex**: **Plugins** in the sidebar, then Gmail or Outlook.
 
-**Chrome** is for LinkedIn and job sites that need you to be signed in.
+## 4. How it uses LinkedIn
 
-- **Claude**: install **Claude in Chrome** from the Chrome Web Store and sign in. Then turn it on in the desktop app under **Settings**, connectors.
-- **ChatGPT and Codex**: **Settings**, **Computer Use**, then **Install** next to Chrome. If Chrome is not in the list, open **More browsers**.
+It reads LinkedIn in your Chrome: slowly, a few companies at a time until your network is done, never clicking Connect or Message.
 
-## 4. LinkedIn: three choices
+LinkedIn's rules do not allow automated tools, and it could restrict your account. It stops at the first warning. After a warning, it works from your downloaded contact list instead. Say "Stop using LinkedIn in my browser" to switch yourself.
 
-| Choice | What happens |
-|---|---|
-| `export` (safer) | On LinkedIn: **Settings & Privacy**, **Data privacy**, **Get a copy of your data**, Connections. Save the `Connections.csv` you receive in `my-search`. It is matched with your target companies, and searched for others who could help |
-| `browser` | It reads LinkedIn in your Chrome: slowly, a few companies at a time until your network is done, never clicking Connect or Message. LinkedIn's rules do not allow automated tools, and it could restrict your account |
-| `off` | LinkedIn is not used. You can still paste links and screenshots |
-
-Change it any time: "Change my LinkedIn choice to export."
+Download that list during setup. It has your whole network in one file. On LinkedIn: **Settings & Privacy**, **Data privacy**, **Get a copy of your data**, Connections. Save the `Connections.csv` you receive in `my-search`.
 
 ## 5. The tracker
 

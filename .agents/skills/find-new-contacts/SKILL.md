@@ -18,7 +18,7 @@ Who is worth writing to depends on the role, so think about it first. Do not use
    - People who see many employers: advisers, suppliers, trainers, professional associations, unions, organisers of groups.
    - For a leadership search: board members and operating partners.
 2. Tell them which kinds you chose and why, in one line each.
-3. Find about ten people with `run-research`. Do the whole search yourself. Give it the kinds you chose, and start with `Strong` jobs and tier 1 companies where they know nobody. If LinkedIn is `browser`, also use the company's People tab within the limits in `AGENTS.md`.
+3. Find about ten people with `run-research`. Do the whole search yourself. Give it the kinds you chose, and start with `Strong` jobs and tier 1 companies where they know nobody. On LinkedIn, also use the company's People tab within the limits in `AGENTS.md`.
 4. First look for someone in between: `python3 scripts/tracker.py who "<company>"` and shared contacts on LinkedIn. An introduction works better than a cold message.
 5. Add them to People: Name, Company, Role, LinkedIn, "How well" as `Not met yet`, Priority, Approach, and in Notes the one real reason to write to this person. No real reason means leave them out.
 6. Choose the approach for each one, best first:

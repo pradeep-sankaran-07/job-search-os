@@ -11,8 +11,8 @@ The names, priorities and next steps are in the tracker: People, Headhunters and
 (The kinds of people that matter for this role, and why. Include people I do not know yet.)
 
 ## Scan progress
-- LinkedIn (browser / export / off):
-- Email (connected / not connected):
+- LinkedIn (browser / export):
+- Email looked through (yes / part):
 - My connections looked through (yes / part, up to where):
 - Companies checked for people I know:
 - Companies still to check:

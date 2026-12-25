@@ -15,7 +15,7 @@ It has four parts: go through the people they know, have conversations, follow t
 ## Build it (first time, or when the file is missing)
 
 1. Create `my-search/networking-plan.md` from `templates/networking-plan.md`. Read `my-search/market-map.md`. If there is no map, run `map-market` first.
-2. **Their network.** Run `map-linkedin-contacts`. If email is connected, search it for people they wrote with about work in the past few years. Ask who is missing: former managers, colleagues who moved on, customers, suppliers, fellow students.
+2. **Their network.** Run `map-linkedin-contacts`. Search their email for people they wrote with about work in the past few years. Ask who is missing: former managers, colleagues who moved on, customers, suppliers, fellow students.
 3. **People who place or influence.** Run `find-headhunters`. For a leadership search, run `find-investors`.
 4. **People they do not know yet.** Run `find-new-contacts`.
 5. **Rank everyone** in the Priority column:
@@ -41,9 +41,9 @@ It has four parts: go through the people they know, have conversations, follow t
 
 ## Keep track
 
-- **Email connected**: search it for the people who are waiting for an answer, and for replies about jobs they applied to.
-- **LinkedIn is `browser`**: read the list of messages and accepted invitations. Open only messages from people in the plan.
-- **Otherwise**: ask who answered. In a scheduled run, put that question in the summary.
+- **Email**: search it for the people who are waiting for an answer, and for replies about jobs they applied to.
+- **LinkedIn**: read the list of messages and accepted invitations. Open only messages from people in the plan.
+- **If one is not working**: help them connect it again, as in step 3 of `setup-job-search`, and ask who answered. In a scheduled run, put that question in the summary.
 
 Record what you find with `log-update`. A reply is a fact, so you can set `Replied` without asking. If a sent message shows that they wrote to someone, set `Asked` or `Contacted` with that date. For a connection request, set `Invited`.
 

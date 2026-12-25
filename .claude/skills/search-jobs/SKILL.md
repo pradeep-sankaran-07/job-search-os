@@ -19,13 +19,13 @@ Run `python3 scripts/tracker.py archive`. If jobs were marked "Not a real job", 
 Use all their titles, including local-language ones. Go through the sources in this order:
 
 1. **Their companies.** `python3 scripts/job_boards.py search --titles "<title>,<title>" --places "<city>,<country>"`. It leaves out jobs that are already in the tracker. Then run it once more with one or two broad words for their field, such as "Sales" or "Nurse", because companies use other titles for the same job. Judge those by the ad, not the title. For companies listed under "check in a browser", open the careers page: tier 1 every day, tier 2 on Mondays.
-2. **LinkedIn**, only if the profile says `browser`. Follow the LinkedIn rules in `AGENTS.md`. Read their saved jobs (linkedin.com/my-items/saved-jobs), then search each title and place for the past week.
-3. **Job sites in the profile**, in the browser. Sort by newest.
-4. **Job alert emails**, only if they connected their email and asked for this.
+2. **LinkedIn**, unless the profile says `export`. Follow the LinkedIn rules in `AGENTS.md`. Read their saved jobs (linkedin.com/my-items/saved-jobs), then search each title and place for the past week.
+3. **Job sites in the profile**, in their signed-in Chrome. Sort by newest.
+4. **Job alert emails** in their email, from the past week.
 5. **Investors' job pages**, for a leadership search: the "jobs" page of firms in the Investors tab lists openings across the companies they own.
 6. **Web search** for the title, the place and "careers". This only gives leads: search engines show filled jobs for months.
 
-If a source fails, go on and mention it at the end.
+If a source fails, go on and mention it at the end. If Chrome, LinkedIn or email is not working, say that first, with how to fix it.
 
 ## 3. Filter
 
