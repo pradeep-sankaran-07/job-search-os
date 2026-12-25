@@ -6,14 +6,14 @@ Buttons can move when the apps are updated. If something looks different, ask th
 
 ## 1. Open the folder
 
-[Download the folder](https://github.com/pradeep-sankaran-07/job-search-os/archive/refs/heads/main.zip), unzip it and move it to Documents. On Windows, use **Extract All**, and if you see a second folder with the same name inside, use the inner one.
+[Download the folder](https://github.com/pradeep-sankaran-07/job-search-os/archive/refs/heads/main.zip), unzip it and move it to Documents. On a Mac, Safari may have unzipped it already. On Windows, use **Extract All**, and if you see a second folder with the same name inside, use the inner one.
 
 | App | How |
 |---|---|
 | Claude Cowork | Click **Project or folder** under the message box, then **Add folder** |
 | Claude Code | **Code** tab, choose **Local**, then **Open a folder** |
-| ChatGPT | **Projects**, add a project and choose the folder, then start a new chat in it. If you can choose between Chat and Work, choose **Work** |
-| Codex | **Codex** in the ChatGPT app's sidebar, then open the same project |
+| ChatGPT | Click the plus next to **Projects**. If it asks for a type, choose **Local**, not Cloud: only a local project can use a folder. Choose **Use an existing folder** or **Add folder**, then start a new chat in it. If you can choose between Chat and Work, choose **Work**. On a Mac, **File**, **Open Folder** also works |
+| Codex | In the ChatGPT app, choose **Codex** in the menu at the top left, then open the same folder |
 
 Then say: **"Read AGENTS.md in this folder, then set up my job search."**
 
@@ -70,6 +70,8 @@ Change it any time: "Change my LinkedIn choice to export."
 | Archive | Jobs you said no to, or that closed. Kept so they are not offered again |
 
 You can edit everything and add your own columns. Please keep the column names, and choose the status from the list. Close the file before a routine runs, because it cannot save while Excel has it open.
+
+No Excel? You can look at the file in Numbers, but Numbers saves your changes in a copy of its own, and the job search never sees them. Tell the app what to change instead, for example "Mark job 12 as Will not apply, too far away".
 
 The status that helps most is **Will not apply** with a short reason. It learns what to leave out.
 
