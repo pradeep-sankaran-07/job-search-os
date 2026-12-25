@@ -147,6 +147,45 @@ class TrackerTest(unittest.TestCase):
         self.assertEqual([p["name"] for p in out["added"]], ["Åse Berg"])
         self.assertEqual(self.run_ok("connections", str(export))["added"], [])
 
+    def test_the_rest_of_the_network_is_shown_by_role(self):
+        export = Path(self.dir.name) / "Connections.csv"
+        export.write_text(
+            "First Name,Last Name,URL,Email Address,Company,Position,Connected On\n"
+            "Ana,Ruiz,https://www.linkedin.com/in/ana,,Search Co,Senior Recruiter,01 Jan 2024\n"
+            "Joe,Else,https://www.linkedin.com/in/joe,,Elsewhere,Clerk,01 Jan 2024\n", encoding="utf-8")
+        out = self.run_ok("connections", str(export), "--roles", "recruiter,talent partner")
+        self.assertEqual([p["Name"] for p in out["not added yet"]], ["Ana Ruiz"])
+        self.assertEqual(self.run_ok("list", "People")["count"], 0)
+        self.assertEqual(self.run_ok("connections", str(export))["not added yet"], [])
+
+    def test_plan_is_in_working_order(self):
+        self.add("People", Name="Low", Priority="Low", How_well="Worked together")
+        self.add("People", Name="Cold", Priority="High", How_well="Not met yet")
+        self.add("People", Name="Friend", Priority="High", How_well="Worked together")
+        self.add("People", Name="Unranked")
+        self.add("Headhunters", Firm="Search Co", Priority="Medium")
+        self.add("People", Name="Snoozed", Priority="High", Next_step_date=days(5))
+        self.add("People", Name="Quiet", Priority="High", Status="Asked", Last_contact=days(-9))
+        self.add("People", Name="Recent", Priority="High", Status="Asked", Last_contact=days(-2))
+        self.add("Investors", Firm="Fund", Priority="High", Status="In conversation", Last_contact=days(-1))
+        self.add("People", Name="Finished", Priority="High", Status="Parked")
+        out = self.run_ok("plan")
+        self.assertEqual([r.get("Name") or r["Firm"] for r in out["contact next"]],
+                         ["Friend", "Cold", "Search Co", "Low", "Unranked"])
+        self.assertEqual([r["Name"] for r in out["chase"]], ["Quiet"])
+        self.assertEqual([r["Firm"] for r in out["answer or book"]], ["Fund"])
+        self.assertEqual((out["still to contact"], out["not ranked"]), (5, 1))
+        self.assertEqual(out["progress"]["High"], {"not contacted": 3, "waiting": 2, "talking": 1, "finished": 1})
+        self.assertEqual(len(self.run_ok("plan", "--limit", "2")["contact next"]), 2)
+
+    def test_older_people_tab_gets_priority(self):
+        self.add("People", Name="Sam", How_well="Met")
+        self.edit(lambda book: book["People"].delete_cols(5))
+        self.assertIn("People: Priority", self.run_ok("init")["added"])
+        self.run_ok("update", "People", "1", "--data", '{"Priority": "High"}')
+        row = self.run_ok("list", "People")["rows"][0]
+        self.assertEqual((row["Name"], row["How well"], row["Priority"]), ("Sam", "Met", "High"))
+
     def test_old_tracker_is_upgraded(self):
         self.path.unlink()
         book = openpyxl.Workbook()

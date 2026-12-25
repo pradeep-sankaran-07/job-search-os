@@ -1,7 +1,7 @@
 ---
 name: write-message
 description: >-
-  Write a short message to a person: asking for an introduction, a note to a recruiter, investor or hiring manager, a follow-up, a thank-you or a polite no. Use for any message the person will send themselves. Not for cover letters (use write-cover-letter).
+  Write a short message to a person: asking for an introduction, a note to a recruiter, investor or hiring manager, a cold email or LinkedIn message, a follow-up, a thank-you or a polite no. Use for any message the person will send themselves. Not for cover letters (use write-cover-letter).
 ---
 
 # Write a message
@@ -30,6 +30,12 @@ Name the person or company, say why, and make it easy to say no. Add three lines
 
 Who they are in one line, the kind of job or situation they are good at, one result, places, and when they can start. Ask one thing: "Is this something you work on?"
 
+## To someone they do not know
+
+Start with the one real reason for writing to this person: something they did, said or are hiring for. Then one line on who the person is, with one result. Then a small question that takes a minute to answer. Do not ask for a job, and do not attach the CV.
+
+> Hi Priya, I read that Northwind is opening two more warehouses next year. I ran three at Contoso and cut late deliveries by half. Are you planning to add someone to lead operations, or is that covered?
+
 ## Following up
 
 Once, after 7 to 10 days. Two sentences, with something new if possible. After that, stop and set the status to Parked. Silence is an answer.
@@ -42,4 +48,4 @@ Once, after 7 to 10 days. Two sentences, with something new if possible. After t
 
 ## Then
 
-Say who it goes to and through which channel. Ask them to tell you when it is sent. Only then update the tracker: Status, Last contact, and Next step date 8 days later.
+Say who it goes to and through which channel. Set Next step to "Send the message" with today's date, and ask them to tell you when it is sent. Only then change Status and Last contact, and set Next step to "Follow up" 8 days later.

@@ -8,11 +8,11 @@ description: >-
 
 If you have not read `AGENTS.md` (in the top folder) in this chat, read it now: its rules apply here.
 
-Goal: in about 20 minutes they have a profile, a tracker, a first list of companies and people, and three routines on a schedule. If part of it exists, continue from there.
+Goal: in about 20 minutes they have a profile, a tracker, a first list of companies, a networking plan, and three routines on a schedule. If part of it exists, continue from there.
 
 ## 1. Say what will happen
 
-Two sentences: you will read their CV, ask some questions, and build their list of companies and people. Everything stays in this folder on their computer.
+Two sentences: you will read their CV, ask some questions, and build their list of companies and their networking plan. Everything stays in this folder on their computer.
 
 ## 2. Prepare quietly
 
@@ -35,7 +35,8 @@ Round 2, how it runs:
 - Three results they are proud of, with numbers.
 - Which job sites. Suggest LinkedIn, Indeed and Glassdoor, plus the main local sites for their country and trade.
 - LinkedIn. Say it plainly: "I can read LinkedIn in your own browser to find jobs and people you know. LinkedIn does not allow automated tools and could restrict your account. I only read, slowly, and never send anything. The safer choice is to download your contact list from LinkedIn." Record `browser`, `export` or `off`.
-- How many people they can contact each week. Suggest five.
+- Email. Ask them to connect their private email (not one from an employer): "I can then see who you really know and who has answered. I only read, and never send." In Claude: **Settings**, **Connectors**. In ChatGPT: **Plugins** in the sidebar. If they say no, go on without it.
+- How many messages they can send in a week. This is only the pace: the plan covers their whole network. Suggest five to ten.
 
 Write `my-search/profile.md` from `templates/profile.md`. Set "Leadership search" to yes for director, head and executive roles.
 
@@ -46,10 +47,9 @@ Give two to four concrete improvements. If they agree, save a new version next t
 ## 6. Companies and people
 
 1. Run `find-target-companies`.
-2. Run `map-linkedin-contacts` if LinkedIn is `browser` or `export`. If it is `off`, ask: "Who are ten people who have worked with you and would answer within a week?" and add them to People.
-3. Run `find-headhunters`. For a leadership search also run `find-investors`.
+2. Run `plan-outreach` to build the networking plan. It goes through their network, adds headhunters, investors and new people who could help, and ranks everyone. If LinkedIn is `off`, start by asking: "Who are ten people who have worked with you and would answer within a week?"
 
-If time is short, do the companies now and offer the rest for tomorrow.
+If time is short, do the companies and the High names now. The routines finish the scan over the next days.
 
 ## 7. Schedule the three routines
 

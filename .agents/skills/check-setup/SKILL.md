@@ -15,7 +15,8 @@ Go through this quietly and fix what you can. Then report in plain words, one li
 3. **Tracker**: run `python3 scripts/tracker.py check --fix`. If a tab or column is missing, run `init`; it never removes anything. If the file is damaged, `my-search/tracker.backup.xlsx` is the version before the last change. Ask before using it.
 4. **Job feeds**: `python3 scripts/job_boards.py search --titles "<their title>"`. If every company fails, this app may block websites: tell them to allow web access in its settings.
 5. **Browser**: open a job site. If LinkedIn is `browser`, check they are signed in.
-6. **Routines**: look at the last lines of `my-search/log.md`, and at your app's list of scheduled tasks.
+6. **Networking plan**: `my-search/networking-plan.md` exists and the scan is finished or moving. If not, run `plan-outreach`. If email is not connected, offer it once.
+7. **Routines**: look at the last lines of `my-search/log.md`, and at your app's list of scheduled tasks.
 
 | Problem | What helps |
 |---|---|

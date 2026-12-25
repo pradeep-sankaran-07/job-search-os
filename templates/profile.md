@@ -39,6 +39,7 @@ Updated: YYYY-MM-DD
 ## How this runs
 - Job sites to search:
 - LinkedIn (browser / export / off):
-- People to contact each week:
+- Email (connected / not connected):
+- Messages I can send in a week:
 - App that runs the routines (Claude Cowork / Claude Code / ChatGPT / Codex):
 - Routines switched on:

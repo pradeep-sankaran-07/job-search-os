@@ -39,9 +39,14 @@ Run each one once by hand first and allow the websites it asks for. Otherwise a 
 
 Your computer must be on, awake and with the app open. If you would rather not schedule anything, say "run my weekday morning" when it suits you.
 
-## 3. Connect Chrome (optional)
+## 3. Connect your email and Chrome (optional)
 
-Some job sites and LinkedIn only work in a browser where you are signed in.
+**Email** shows who you really know and who has answered, so it can remind you who to chase. The instructions in this folder tell it to read only, never to send. Use your private email, not one from an employer.
+
+- **Claude**: **Settings**, **Connectors**, then Gmail, or Microsoft 365 for Outlook. If it is not there, add it on claude.ai.
+- **ChatGPT and Codex**: **Plugins** in the sidebar, then Gmail or Outlook.
+
+**Chrome** is for LinkedIn and job sites that need you to be signed in.
 
 - **Claude**: install **Claude in Chrome** from the Chrome Web Store and sign in. Then turn it on in the desktop app under **Settings**, connectors.
 - **ChatGPT and Codex**: **Settings**, **Computer Use**, then **Install** next to Chrome. If Chrome is not in the list, open **More browsers**.
@@ -50,8 +55,8 @@ Some job sites and LinkedIn only work in a browser where you are signed in.
 
 | Choice | What happens |
 |---|---|
-| `export` (safer) | On LinkedIn: **Settings & Privacy**, **Data privacy**, **Get a copy of your data**, Connections. Save the `Connections.csv` you receive in `my-search`. It is matched with your target companies |
-| `browser` | It reads LinkedIn in your Chrome: slowly, a few companies at a time, never clicking Connect or Message. LinkedIn's rules do not allow automated tools, and it could restrict your account |
+| `export` (safer) | On LinkedIn: **Settings & Privacy**, **Data privacy**, **Get a copy of your data**, Connections. Save the `Connections.csv` you receive in `my-search`. It is matched with your target companies, and searched for others who could help |
+| `browser` | It reads LinkedIn in your Chrome: slowly, a few companies at a time until your network is done, never clicking Connect or Message. LinkedIn's rules do not allow automated tools, and it could restrict your account |
 | `off` | LinkedIn is not used. You can still paste links and screenshots |
 
 Change it any time: "Change my LinkedIn choice to export."
@@ -64,7 +69,7 @@ Change it any time: "Change my LinkedIn choice to export."
 |---|---|
 | Jobs | Open jobs, with fit, link, who you know there, status and next step |
 | Companies | Where you would like to work, by priority |
-| People | Who can help, how well you know them, and what you asked |
+| People | Who can help, their priority, how well you know them, and what you asked |
 | Headhunters | Recruiters for your kind of role |
 | Investors | Private equity and venture capital firms, for leadership roles |
 | Archive | Jobs you said no to, or that closed. Kept so they are not offered again |
@@ -75,14 +80,25 @@ No Excel? You can look at the file in Numbers, but Numbers saves your changes in
 
 The status that helps most is **Will not apply** with a short reason. It learns what to leave out.
 
-## 6. Tips that make the difference
+## 6. Your networking plan
+
+Setup makes one plan for the whole search. You work down it, and it grows as you go.
+
+1. **Go through your network.** It looks through your LinkedIn and email contacts and ranks who can help: high, medium or low.
+2. **Have conversations.** It writes each message and prepares you for each call.
+3. **Follow through.** It looks for replies and reminds you who to chase.
+4. **Reach new people.** It finds recruiters, investors for leadership roles, and others who matter for your kind of job, with a reason to write to each one.
+
+For every good job, it also looks for someone who can introduce you. Ask "Who should I contact next?" at any time. To change a priority, edit it in the tracker or just say so.
+
+## 7. Tips that make the difference
 
 - Contact people before you apply. Ask someone who has worked with you, not everyone you are connected to.
 - Follow up once, after a week or so. Then let it go.
 - Tell the person who introduced you how it went. They will do it again.
 - Keep new conversations going until you have signed.
 
-## 7. If something does not work
+## 8. If something does not work
 
 Say: **"Something is not working. Check my setup."**
 
@@ -94,6 +110,6 @@ Say: **"Something is not working. Check my setup."**
 | It cannot open websites | Allow web access in the app's settings, or say yes when it asks |
 | It asks to install something | It needs a small free tool called openpyxl to edit Excel files. You can say yes |
 
-## 8. Get a newer version
+## 9. Get a newer version
 
 Download the folder again and copy your `my-search` folder into the new one. Then say "Check my setup".

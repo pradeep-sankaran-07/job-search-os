@@ -1,25 +1,50 @@
 ---
 name: plan-outreach
 description: >-
-  Decide who to contact this week and draft each message. Use for "who should I contact", "plan my networking", and in the Monday routine.
+  Build the networking plan from the person's whole network, rank everyone high, medium or low, and work down it: who to contact next, who to chase, who is still missing. Use for "plan my networking", "who should I contact", "who do I chase", during setup, and in the Monday and weekday routines.
 ---
 
-# Plan this week's outreach
+# The networking plan
 
 If you have not read `AGENTS.md` (in the top folder) in this chat, read it now: its rules apply here.
 
-Most good conversations start with someone who knows the person. Pick few people and do it well.
+This is one plan for the whole search, not a new list every week. Build it once, work down it from the top, and add to it as you learn. The names are in the tracker (People, Headhunters, Investors). The thinking and the scan progress are in `my-search/networking-plan.md`.
 
-1. Read: `python3 scripts/tracker.py due --within 6`, then `list People --status "To ask,Replied"`, `list Headhunters` and, for a leadership search, `list Investors`.
-2. Fill the week's number from the profile (five if it is not set), in this order:
-   1. Replies waiting for an answer, and thank-yous that are late.
-   2. Introductions to companies with a `Strong` open job.
-   3. Introductions to tier 1 companies without an open job.
-   4. Investors with someone who can introduce them (leadership search).
-   5. Headhunters who do not have the CV yet, or have not heard from them in two months.
-   6. Former colleagues to catch up with, without asking for anything.
-3. Choose people marked "Worked together" or "Know well" first. Ask one person for one thing at a time, and never the same person twice in a month.
-4. Draft each message with `write-message`.
-5. If the list is short, say so, and suggest five names to think about or run `map-linkedin-contacts`.
+It has four parts: go through the people they know, have conversations, follow through, and reach useful people they do not know yet.
 
-Give the list as: who, why now, message. Do not mark anyone as asked until they say the message went out.
+## Build it (first time, or when the file is missing)
+
+1. Create `my-search/networking-plan.md` from `templates/networking-plan.md`.
+2. **Their network.** Run `map-linkedin-contacts`. If email is connected, search it for people they wrote with about work in the past few years. Ask who is missing: former managers, colleagues who moved on, customers, suppliers, fellow students.
+3. **People who place or influence.** Run `find-headhunters`. For a leadership search, run `find-investors`.
+4. **People they do not know yet.** Run `find-new-contacts`.
+5. **Rank everyone** in the Priority column:
+   - `High`: likely to answer, and can help with a `Strong` job, a tier 1 company or this exact kind of role. This includes recruiters who fill such roles now and investors they can be introduced to. About ten to fifteen names.
+   - `Medium`: one of the two. Knows them well but has no clear link, or has a good link but hardly knows them. The best new contacts start here.
+   - `Low`: worth a friendly message later.
+6. Show the High names with one reason each, and how many are Medium and Low. Ask what to change. They know these people and you do not. Then write the first three messages.
+
+## Work down it (every other time)
+
+1. If the scan in the plan file is not finished, or LinkedIn or email was connected since, do the next part first. If it finished more than two months ago, offer to look again for new contacts and job changes.
+2. Check for replies, as in "Keep track" below.
+3. Run `python3 scripts/tracker.py plan` and go in this order:
+   1. **Answer or book**: replies, thank-yous, calls to arrange. Offer `prepare-call`.
+   2. **Chase**: people who have not answered. Follow up as in `write-message`. If a High contact stays silent after that, look for another way to the same company.
+   3. **Contact next**: High first, then Medium, then Low. Keep to the pace in the profile.
+4. Rank anyone who is "not ranked". Move people up or down when things change: a new `Strong` job at their company makes them High.
+5. Ask one person for one thing at a time. Do not ask the same person again within a month, unless they offered.
+6. Draft each message with `write-message`. Until they say it went out, set Next step to "Send the message" with today's date, so it comes back as a reminder.
+7. When fewer than five High or Medium names are left to contact, run `find-new-contacts` and `find-headhunters` again.
+
+## Keep track
+
+- **Email connected**: search it for the people who are waiting for an answer, and for replies about jobs they applied to.
+- **LinkedIn is `browser`**: read the list of messages and accepted invitations. Open only messages from people in the plan.
+- **Otherwise**: ask who answered. In a scheduled run, put that question in the summary.
+
+Record what you find with `log-update`. A reply is a fact, so you can set `Replied` without asking. If a sent message shows that they wrote to someone, set `Asked` or `Contacted` with that date.
+
+## Tell them
+
+Who, why now, and the message, best first. Then one line on the plan: how many High are left, how many are waiting, how many are talking.

@@ -43,7 +43,7 @@ Run `python3 scripts/job_boards.py check <link> --title "<title>"` for each one.
 
 ## 6. Who do they know there?
 
-Run `python3 scripts/tracker.py who "<company>"` for each job. A contact makes a job more important than its rating suggests.
+Run `python3 scripts/tracker.py who "<company>"` for each job. A contact makes a job more important than its rating suggests. For a `Strong` job, look for someone who can introduce them, with `who-do-i-know`, and set that person's Priority to High. If there is nobody, look for one person to write to with `find-new-contacts`.
 
 ## 7. Add
 

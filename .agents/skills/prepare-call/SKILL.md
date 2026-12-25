@@ -17,7 +17,7 @@ If you have not read `AGENTS.md` (in the top folder) in this chat, read it now: 
    - **Three stories** from the CV that match what they need: situation, what they did, result.
    - **Hard questions**: the three most likely, including the gaps, with honest short answers.
    - **Ask them**: three questions that show homework. One must be: "What would make this a success in the first year?"
-   - **Close**: suggest a next step before hanging up.
+   - **Close**: suggest a next step before hanging up. In a networking talk, also ask: "Who else should I speak to?"
 4. Offer to practise: you ask, they answer, you give two things that were good and two to improve.
 
 For an offer: list what is agreed, what is open, and what matters to them. Compare with their pay needs in private. Tell them to get everything in writing, and to ask a lawyer or union about the contract.

@@ -17,5 +17,5 @@ If you have not read `AGENTS.md` (in the top folder) in this chat, read it now: 
    3. The owner's talent team or a recruiter who runs this search.
    4. Someone who works there and knows them a little.
    5. A direct note to the hiring manager. Few people answer these, so use it last and make it specific.
-5. Test each name: "Would this person answer you within a week, and speak well of you?" If not, they are a contact, not a way in. Being connected on LinkedIn is not enough.
-6. Recommend one route, save the people to the tracker, and offer the message with `write-message`.
+5. Test each name: "Would this person answer you within a week, and speak well of you?" If not, they are a contact, not a way in. Being connected on LinkedIn is not enough. If email is connected, check when they last wrote to each other.
+6. Recommend one route, save the people to the tracker with a Priority, and offer the message with `write-message`. If there is no route, run `find-new-contacts` for this company.

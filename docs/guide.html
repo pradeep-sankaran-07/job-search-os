@@ -363,6 +363,9 @@
   /* Routines */
   .cards { display: grid; grid-template-columns: 1fr 1fr 1fr; column-gap: 4mm; margin-bottom: 1mm; }
   .card { background: var(--quiet); border-radius: 2.5mm; padding: 2.8mm 3.4mm; font-size: 9pt; line-height: 1.36; }
+  .cards.four { grid-template-columns: 1fr 1fr 1fr 1fr; column-gap: 3mm; margin: 0 0 4.5mm 0; }
+  .cards.four .card { padding: 2.4mm 2.8mm; }
+  .cards.four .card b.t { font-size: 9.8pt; }
   .card .when { color: var(--accent); font-weight: 600; font-size: 8.5pt; }
   .card b.t { display: block; font-size: 10.5pt; margin: 0.3mm 0 0.8mm 0; letter-spacing: -0.2px; }
   .say { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5mm 4mm; }
@@ -376,7 +379,7 @@
     <h1>The Job Search OS</h1>
     <div class="subtitle">for Claude and ChatGPT. Any role, any country.</div>
     <p class="hero">
-      Set it up once, in about 20 minutes. After that it looks for jobs every morning, drafts your letters, and shows you who can introduce you. It knows your CV, your goals and your people, so you can ask it for anything.
+      Set it up once, in about 20 minutes. After that it looks for jobs every morning, drafts your letters, and works through your network with you. It knows your CV, your goals and your people, so you can ask it for anything.
     </p>
   </section>
 
@@ -391,7 +394,7 @@
     <div class="col dark">
       <div class="label">What it does</div>
       <h3>Agents do the work. You orchestrate.</h3>
-      <p>Agents find the jobs, check they are still open, write the drafts and plan who to contact. You decide what to apply for, and you send every message yourself.</p>
+      <p>Agents find open jobs, go through your network, write the drafts and remind you who to chase. You decide, have the conversations, and send every message yourself.</p>
     </div>
   </section>
 
@@ -454,8 +457,8 @@
         <p>Share your CV and answer its questions: job titles, places, dealbreakers, and a few texts you wrote so letters sound like you.</p>
       </div></div>
       <div class="step"><div class="num">2</div><div>
-        <h4>Agree on your companies and your people</h4>
-        <p>It suggests companies to aim for. Then it goes through who you know, and finds headhunters. For leadership roles, investors too.</p>
+        <h4>Agree on your companies and your networking plan</h4>
+        <p>It suggests companies to aim for. Then it goes through your LinkedIn and email contacts, adds recruiters and others who could help, and ranks everyone high, medium or low.</p>
       </div></div>
       <div class="step"><div class="num">3</div><div>
         <h4>Every day: read, pick, send</h4>
@@ -473,12 +476,20 @@
   </div>
 
   <div class="cards">
-    <div class="card"><div class="when">Weekdays, 07:30</div><b class="t">New jobs</b>Finds and checks jobs, drafts letters for the best ones, and lists follow-ups that are due.</div>
-    <div class="card"><div class="when">Monday, 08:30</div><b class="t">Who to contact</b>Picks about five people for the week and writes a short message for each.</div>
+    <div class="card"><div class="when">Weekdays, 07:30</div><b class="t">Jobs and replies</b>Finds and checks jobs, drafts letters, looks for replies, and tells you who to chase.</div>
+    <div class="card"><div class="when">Monday, 08:30</div><b class="t">Your network</b>Moves down your plan, writes the next messages, and scans more of LinkedIn if needed.</div>
     <div class="card"><div class="when">Friday, 15:00</div><b class="t">What moved</b>Shows what moved, what is stuck, what to let go, and one thing to change.</div>
   </div>
   <div class="folder-note" style="margin:2mm 0 4mm 0;padding:2mm 3mm;background:var(--accent-soft);border-left:2pt solid var(--accent);border-radius:0 2mm 2mm 0;font-size:9pt;">
     Setup offers to schedule these for you. Your computer must be on with the app open at that time. Missed one? Say <em>&ldquo;run my weekday morning&rdquo;</em>.
+  </div>
+
+  <div class="label">Your networking plan: made once, then worked through from the top</div>
+  <div class="cards four">
+    <div class="card"><b class="t">1. Your network</b>Goes through your contacts and ranks who can help you land a job.</div>
+    <div class="card"><b class="t">2. Conversations</b>Writes the message, and prepares you for the call.</div>
+    <div class="card"><b class="t">3. Follow through</b>Tracks replies and reminds you who to chase, and when.</div>
+    <div class="card"><b class="t">4. New people</b>Finds recruiters, PE and VC firms, and others worth a cold message.</div>
   </div>
 
   <div class="happens-list">
@@ -492,15 +503,15 @@
     </div>
     <div class="item">
       <div class="k">Finding jobs</div>
-      <div class="v">It checks your target companies first, then LinkedIn and the job sites you choose for your country. A job is only added after it has checked that it is still open.</div>
-    </div>
-    <div class="item">
-      <div class="k">Finding people</div>
-      <div class="v">For each good job it shows who you know there and who could introduce you. An introduction from someone who has worked with you beats a cold application.</div>
+      <div class="v">It checks your target companies first, then LinkedIn and the job sites you choose for your country. A job is only added if it is still open. For each good one, it looks for someone who can introduce you.</div>
     </div>
     <div class="item">
       <div class="k">LinkedIn, your choice</div>
       <div class="v">It can read LinkedIn in your own Chrome, slowly, and never clicks Connect or Message. LinkedIn does not allow automated tools and could restrict your account. The safer choice is to download your contact list from LinkedIn and give it that.</div>
+    </div>
+    <div class="item">
+      <div class="k">Email, if you want it</div>
+      <div class="v">Shows who you really know and who has replied. It is told to read only. Claude: <strong>Settings</strong>, <strong>Connectors</strong>. ChatGPT: <strong>Plugins</strong>.</div>
     </div>
     <div class="item">
       <div class="k">Chrome, if you want it</div>
@@ -525,7 +536,7 @@
     <div class="prompt">&ldquo;Ask Sam to introduce me.&rdquo;</div>
     <div class="prompt">&ldquo;I have an interview on Thursday. Prepare me.&rdquo;</div>
     <div class="prompt">&ldquo;The call went well. They want to meet again.&rdquo;</div>
-    <div class="prompt">&ldquo;Find headhunters for my kind of role.&rdquo;</div>
+    <div class="prompt">&ldquo;Who should I contact next?&rdquo;</div>
     <div class="prompt">&ldquo;What should I do today?&rdquo;</div>
     <div class="prompt">&ldquo;Something is not working. Check my setup.&rdquo;</div>
   </div>

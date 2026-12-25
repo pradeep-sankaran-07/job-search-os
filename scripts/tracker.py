@@ -12,9 +12,10 @@ file again before every change, and refuses to write while Excel has it open.
   python3 scripts/tracker.py find "Acme"
   python3 scripts/tracker.py who "Acme"
   python3 scripts/tracker.py due --within 0
+  python3 scripts/tracker.py plan --limit 10
   python3 scripts/tracker.py stale --days 14
   python3 scripts/tracker.py archive
-  python3 scripts/tracker.py connections Connections.csv
+  python3 scripts/tracker.py connections Connections.csv --roles "recruiter,talent partner"
   python3 scripts/tracker.py summary
   python3 scripts/tracker.py check
 
@@ -66,7 +67,7 @@ TABS = {
     },
     "People": {
         "columns": [
-            ("ID", 6), ("Name", 24), ("Company", 22), ("Role", 28), ("How I know them", 28),
+            ("ID", 6), ("Name", 24), ("Company", 22), ("Role", 28), ("Priority", 10), ("How I know them", 28),
             ("How well", 16), ("Can introduce me to", 32), ("LinkedIn", 36), ("Status", 14),
             ("Last contact", 12), ("Next step", 30), ("Next step date", 14), ("Notes", 40),
         ],
@@ -75,7 +76,7 @@ TABS = {
     },
     "Headhunters": {
         "columns": [
-            ("ID", 6), ("Firm", 24), ("Person", 24), ("Focus", 28), ("Region", 18), ("Link", 36),
+            ("ID", 6), ("Firm", 24), ("Person", 24), ("Priority", 10), ("Focus", 28), ("Region", 18), ("Link", 36),
             ("Has my CV", 11), ("Status", 15), ("Last contact", 12), ("Next step", 30),
             ("Next step date", 14), ("Notes", 40),
         ],
@@ -84,7 +85,7 @@ TABS = {
     },
     "Investors": {
         "columns": [
-            ("ID", 6), ("Firm", 24), ("Type", 12), ("Companies they own that fit", 40), ("Person", 24),
+            ("ID", 6), ("Firm", 24), ("Priority", 10), ("Type", 12), ("Companies they own that fit", 40), ("Person", 24),
             ("Role", 26), ("Who can introduce me", 28), ("Link", 36), ("Status", 15),
             ("Last contact", 12), ("Next step", 30), ("Next step date", 14), ("Notes", 40),
         ],
@@ -99,10 +100,12 @@ TABS = {
 }
 DONE_JOBS = {"Will not apply", "Closed", "Not a real job"}
 DONE_CONTACTS = {"Introduced", "Said no", "Parked", "On file"}
+CONTACT_TABS = ("People", "Headhunters", "Investors")
 CHOICES = {
     "Fit": ["Strong", "Possible"],
     "Tier": ["1", "2", "3"],
-    "How well": ["Worked together", "Know well", "Met", "Only connected"],
+    "Priority": ["High", "Medium", "Low"],
+    "How well": ["Worked together", "Know well", "Met", "Only connected", "Not met yet"],
     "Has my CV": ["Yes", "No"],
     "Type": ["PE", "VC", "Growth", "Other"],
 }
@@ -622,6 +625,42 @@ def cmd_due(args):
     return out
 
 
+def cmd_plan(args):
+    """The networking plan in working order: who to answer, who to chase, and who to contact next."""
+    tracker, today = Tracker(args.tracker), date.today()
+    answer, chase, fresh, progress, unranked = [], [], [], {}, 0
+    for tab in CONTACT_TABS:
+        for _, row in tracker.rows(tab):
+            status, level = str(row.get("Status") or ""), str(row.get("Priority") or "")
+            step, last = to_date(row.get("Next step date")), to_date(row.get("Last contact"))
+            count = progress.setdefault(level or "Not ranked", {"not contacted": 0, "waiting": 0, "talking": 0, "finished": 0})
+            to_start = status in ("", "To ask", "To contact")
+            count["finished" if status in DONE_CONTACTS else "not contacted" if to_start
+                  else "talking" if status in ("Replied", "In conversation") else "waiting"] += 1
+            if status in DONE_CONTACTS and not (step and step <= today and row.get("Next step")):
+                continue
+            unranked += not level
+            if step and step > today:
+                continue
+            item = dict(tab=tab, **tidy(row))
+            rank = CHOICES["Priority"].index(level) if level in CHOICES["Priority"] else len(CHOICES["Priority"])
+            close = str(row.get("How well") or "")
+            tie = CHOICES["How well"].index(close) if close in CHOICES["How well"] else len(CHOICES["How well"])
+            waited = (today - last).days if last else 0
+            if to_start:
+                fresh.append(((rank, not step, tie), item))
+            elif status in ("Replied", "In conversation") or status in DONE_CONTACTS:
+                answer.append(((rank, -waited), item))
+            elif step or not last or waited >= 7:
+                chase.append(((rank, -waited), dict(item, days_since_contact=waited if last else None)))
+
+    def ordered(found):
+        return [item for _, item in sorted(found, key=lambda pair: pair[0])]
+    return {"today": today.isoformat(), "answer or book": ordered(answer), "chase": ordered(chase),
+            "contact next": ordered(fresh)[:args.limit], "still to contact": len(fresh),
+            "not ranked": unranked, "progress": progress}
+
+
 def cmd_stale(args):
     tracker, today, out = Tracker(args.tracker), date.today(), []
     for tab in ("Jobs", "People", "Headhunters", "Investors"):
@@ -694,10 +733,17 @@ def cmd_connections(args):
         for _, row in tracker.rows("People"):
             seen |= identities("People", row)
         number, at, added = tracker.next_id("People"), tracker.first_empty("People"), []
+        wanted, others = [words(r) for r in (args.roles or "").split(",") if words(r)], []
         for person in people:
             company = targets.get(company_key(person.get("Company")))
             name = f"{person.get('First Name') or ''} {person.get('Last Name') or ''}".strip()
-            if not company or not name:
+            if not name:
+                continue
+            if not company:  # the rest of the network: show the ones whose job makes them useful
+                role = f" {' '.join(words(person.get('Position')))} "
+                other = {"Name": name, "Company": person.get("Company"), "LinkedIn": person.get("URL")}
+                if any(f" {' '.join(r)} " in role for r in wanted) and not identities("People", other) & seen:
+                    others.append(dict(tidy(other), Role=person.get("Position")))
                 continue
             row = {"Name": name, "Company": company, "Role": person.get("Position"),
                    "How I know them": "LinkedIn connection", "How well": "Only connected",
@@ -711,7 +757,8 @@ def cmd_connections(args):
             number, at = number + 1, at + 1
         if added:
             tracker.save()
-    return {"connections read": len(people), "companies compared": len(targets), "added": added}
+    return {"connections read": len(people), "companies compared": len(targets), "added": added,
+            "others with these roles": len(others), "not added yet": others[:200]}
 
 
 def cmd_summary(args):
@@ -724,7 +771,7 @@ def cmd_summary(args):
             counts[status] = counts.get(status, 0) + 1
         out[tab] = {"total": total, "by status": counts}
     jobs = [row for tab in ("Jobs", "Archive") for _, row in tracker.rows(tab)]
-    contacts = [row for tab in ("People", "Headhunters", "Investors") for _, row in tracker.rows(tab)]
+    contacts = [row for tab in CONTACT_TABS for _, row in tracker.rows(tab)]
     out["last 7 days"] = {
         "jobs found": sum(1 for r in jobs if (to_date(r.get("Date found")) or date.min) >= week),
         "people contacted": sum(1 for r in contacts if (to_date(r.get("Last contact")) or date.min) >= week),
@@ -798,7 +845,11 @@ def main(argv=None):
     sub.add_parser("due").add_argument("--within", type=int, default=0, help="days ahead")
     sub.add_parser("stale").add_argument("--days", type=int, default=14)
     sub.add_parser("archive")
-    sub.add_parser("connections").add_argument("csv")
+    p = sub.add_parser("plan")
+    p.add_argument("--limit", type=int, default=10, help="how many new people to show")
+    p = sub.add_parser("connections")
+    p.add_argument("csv")
+    p.add_argument("--roles", help="also show other connections with these words in their job title, separated by commas")
     sub.add_parser("summary")
     sub.add_parser("check").add_argument("--fix", action="store_true")
     args = parser.parse_args(argv)

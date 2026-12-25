@@ -24,5 +24,5 @@ Do this in the same turn, before anything else.
 | It was not a real job | `Not a real job` |
 
 3. When a job reaches a real conversation, create or update `my-search/companies/<company>.md`. Add what was said and agreed under Timeline with the date. Keep important emails word for word. Write "my read:" before anything that is a guess.
-4. After a call ask three things: what went well, what did not, and what was agreed.
+4. After a call ask four things: what went well, what did not, what was agreed, and who else was mentioned. Add those people to the plan with a Priority.
 5. Confirm in one line what you recorded, and give the next step. If a message is needed, draft it.
