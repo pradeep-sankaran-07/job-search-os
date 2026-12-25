@@ -17,7 +17,7 @@ Two sentences: you will read their CV, ask some questions, and build their list 
 ## 2. Prepare quietly
 
 1. Make `my-search/cv`, `my-search/letters` and `my-search/companies`.
-2. Run `python3 scripts/tracker.py init`. If it says openpyxl is missing, run `python3 -m pip install --user openpyxl certifi` and try again. If that is not allowed or there is no Python, create `my-search/tracker.xlsx` with your own spreadsheet tools, using the tabs, columns and choices in `scripts/tracker.py`.
+2. Run `python3 scripts/tracker.py init`. If it says openpyxl is missing, run `python3 -m pip install --user openpyxl certifi` and try again. On a Mac without Python, a box can appear asking to install "command line developer tools". Tell them it comes from Apple, is free and takes a few minutes, and that they can choose Install or Cancel. If they cancel, installing is not allowed or there is no Python, create `my-search/tracker.xlsx` with your own spreadsheet tools, using the tabs, columns and choices in `scripts/tracker.py`.
 3. If they used an older version, copy their old `tracker.xlsx` to `my-search/` first. `init` adds what is missing and keeps their rows.
 
 ## 3. The CV

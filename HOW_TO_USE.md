@@ -11,7 +11,7 @@ Buttons can move when the apps are updated. If something looks different, ask th
 | App | How |
 |---|---|
 | Claude Cowork | Click **Project or folder** under the message box, then **Add folder** |
-| Claude Code | **Code** tab, choose **Local**, then **Open folder** |
+| Claude Code | **Code** tab, choose **Local**, then **Open a folder** |
 | ChatGPT | **Projects**, add a project and choose the folder, then start a new chat in it. If you can choose between Chat and Work, choose **Work** |
 | Codex | **Codex** in the ChatGPT app's sidebar, then open the same project |
 
@@ -44,7 +44,7 @@ Your computer must be on, awake and with the app open. If you would rather not s
 Some job sites and LinkedIn only work in a browser where you are signed in.
 
 - **Claude**: install **Claude in Chrome** from the Chrome Web Store and sign in. Then turn it on in the desktop app under **Settings**, connectors.
-- **ChatGPT and Codex**: **Settings**, **Computer Use**, then **Install** next to Chrome.
+- **ChatGPT and Codex**: **Settings**, **Computer Use**, then **Install** next to Chrome. If Chrome is not in the list, open **More browsers**.
 
 ## 4. LinkedIn: three choices
 
