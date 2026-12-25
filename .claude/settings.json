@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 scripts/tracker.py:*)",
+      "Bash(python3 scripts/job_boards.py:*)",
+      "Bash(python scripts/tracker.py:*)",
+      "Bash(python scripts/job_boards.py:*)",
+      "Bash(py -3 scripts/tracker.py:*)",
+      "Bash(py -3 scripts/job_boards.py:*)",
+      "Edit(/my-search/**)",
+      "WebSearch"
+    ]
+  }
+}

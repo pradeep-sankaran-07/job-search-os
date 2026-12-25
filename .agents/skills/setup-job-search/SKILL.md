@@ -1,0 +1,68 @@
+---
+name: setup-job-search
+description: >-
+  Set up a new job search, or change the profile. Use when someone opens this folder for the first time, says "set up my job search", shares a CV to start, or wants different roles, places, sites or schedule.
+---
+
+# Set up the job search
+
+If you have not read `AGENTS.md` (in the top folder) in this chat, read it now: its rules apply here.
+
+Goal: in about 20 minutes they have a profile, a tracker, a first list of companies and people, and three routines on a schedule. If part of it exists, continue from there.
+
+## 1. Say what will happen
+
+Two sentences: you will read their CV, ask some questions, and build their list of companies and people. Everything stays in this folder on their computer.
+
+## 2. Prepare quietly
+
+1. Make `my-search/cv`, `my-search/letters` and `my-search/companies`.
+2. Run `python3 scripts/tracker.py init`. If it says openpyxl is missing, run `python3 -m pip install --user openpyxl certifi` and try again. If that is not allowed or there is no Python, create `my-search/tracker.xlsx` with your own spreadsheet tools, using the tabs, columns and choices in `scripts/tracker.py`.
+3. If they used an older version, copy their old `tracker.xlsx` to `my-search/` first. `init` adds what is missing and keeps their rows.
+
+## 3. The CV
+
+Ask for their CV (PDF or Word) and save it in `my-search/cv/`. Read it. If they have none, ask about their last three jobs and results, and offer to write one.
+
+## 4. Ask, in two rounds
+
+Suggest answers from the CV so they can correct instead of write.
+
+Round 1, what they want: job titles, level, places and office days, remote, industries, dealbreakers, companies to leave out, start date.
+
+Round 2, how it runs:
+- Two or three short texts they wrote, so letters sound like them.
+- Three results they are proud of, with numbers.
+- Which job sites. Suggest LinkedIn, Indeed and Glassdoor, plus the main local sites for their country and trade.
+- LinkedIn. Say it plainly: "I can read LinkedIn in your own browser to find jobs and people you know. LinkedIn does not allow automated tools and could restrict your account. I only read, slowly, and never send anything. The safer choice is to download your contact list from LinkedIn." Record `browser`, `export` or `off`.
+- How many people they can contact each week. Suggest five.
+
+Write `my-search/profile.md` from `templates/profile.md`. Set "Leadership search" to yes for director, head and executive roles.
+
+## 5. CV advice
+
+Give two to four concrete improvements. If they agree, save a new version next to the original. Never change the original and never add facts.
+
+## 6. Companies and people
+
+1. Run `find-target-companies`.
+2. Run `map-linkedin-contacts` if LinkedIn is `browser` or `export`. If it is `off`, ask: "Who are ten people who have worked with you and would answer within a week?" and add them to People.
+3. Run `find-headhunters`. For a leadership search also run `find-investors`.
+
+If time is short, do the companies now and offer the rest for tomorrow.
+
+## 7. Schedule the three routines
+
+Offer the times in `routines/` and let them change them. Then create one scheduled task per file with your app's own scheduling:
+
+- Claude Cowork: `/schedule`, with this folder selected and "Require this computer" on.
+- Claude Code in the Claude desktop app: a local scheduled task on this folder.
+- ChatGPT or Codex in the ChatGPT desktop app: a scheduled task on this project.
+
+Use this as the task: "In the job search folder at <full path>, read AGENTS.md and follow routines/<file>."
+
+If you cannot create the task yourself, give them that text and tell them where to click: **Scheduled** in the sidebar, then new task. Tell them the computer must be on and the app open at that time, and that every routine also works by asking, for example "run my weekday morning". Record the times in the profile.
+
+## 8. First run
+
+Run `routines/weekday-morning.md` once now, while they are there to approve access to websites. Then finish with what is set up, their three best next steps, and one sentence: "Each morning, open the summary, pick what to do, and tell me what happened."

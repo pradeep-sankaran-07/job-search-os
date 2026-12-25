@@ -1,0 +1,45 @@
+# Job Search OS
+
+A folder that turns Claude or ChatGPT into your job search team. It finds jobs every morning, checks they are real, drafts letters in your voice, and shows you who can introduce you. You decide, and you send everything yourself.
+
+It works for any role and any country, in **Claude Cowork**, **Claude Code**, **ChatGPT** and **Codex**.
+
+**New here? Start with the two-page [getting started guide (PDF)](docs/Job-Search-OS-Setup-Guide.pdf).**
+
+## Quick start
+
+1. Get the desktop app: [Claude](https://claude.ai/download) (Pro or higher) or [ChatGPT](https://chatgpt.com/download) (Plus or higher).
+2. [Download this folder](https://github.com/pradeep-sankaran-07/job-search-os/archive/refs/heads/main.zip), unzip it and move it to Documents.
+3. Open the folder in the app and say: **"Read AGENTS.md in this folder, then set up my job search."**
+
+Setup takes about 20 minutes. [HOW_TO_USE.md](HOW_TO_USE.md) has the details for each app.
+
+## What it does
+
+| | |
+|---|---|
+| **Find** | Searches your target companies, LinkedIn and your local job sites. Checks each job is still open before adding it. |
+| **Apply** | Adapts your CV and writes cover letters that sound like you. |
+| **Get introduced** | Maps who you know at each company, finds headhunters and, for leadership roles, private equity and venture capital investors. Drafts the messages. |
+| **Follow through** | Prepares you for calls, records what was said, and tells you what is stuck. |
+
+Three routines run on a schedule: new jobs each weekday morning, who to contact on Monday, and an honest review on Friday.
+
+## What it will not do
+
+- Apply, send messages or connect with people for you.
+- Invent experience, numbers or contacts.
+- Use LinkedIn unless you say yes. LinkedIn does not allow automated tools and could restrict your account, so there is a safer option: your own downloaded contact list.
+
+## Your information
+
+Everything about you is in `my-search/` on your own computer. That folder is ignored by git, so it is not uploaded if you copy this project on GitHub. The AI app you choose reads the files to help you, under its own privacy terms.
+
+## For people who want to change it
+
+- `AGENTS.md` is the one rulebook. `CLAUDE.md` only points to it.
+- `.agents/skills/` holds the 17 skills. After changing one, run `python3 scripts/sync_skills.py` to update the copy Claude reads.
+- `routines/` holds what runs on a schedule, and `scripts/` the tracker and job feed tools (Python 3.9 or newer, `openpyxl`).
+- Test with `python3 -m unittest discover tests`.
+
+MIT licence.

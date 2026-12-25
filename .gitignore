@@ -1,0 +1,9 @@
+# Everything personal lives in my-search/ and is never committed.
+my-search/*
+!my-search/README.md
+
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+.claude/settings.local.json
